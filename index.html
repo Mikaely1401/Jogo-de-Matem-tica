@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesouro Matemático</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =======================
+         FUNDO ANIMADO
+    ======================== -->
+
+    <div id="background">
+
+        <div class="sky"></div>
+
+        <div class="sun"></div>
+
+        <div class="sea"></div>
+
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+
+        <div class="coin coin1"></div>
+        <div class="coin coin2"></div>
+        <div class="coin coin3"></div>
+        <div class="coin coin4"></div>
+        <div class="coin coin5"></div>
+        <div class="coin coin6"></div>
+
+    </div>
+
+    <!-- =======================
+         TELA INICIAL
+    ======================== -->
+
+    <section id="home">
+
+        <div class="home-card">
+
+            <h1 id="gameTitle">
+                🏝️ Tesouro Matemático
+            </h1>
+
+            <p id="gameDescription">
+                Resolva desafios de matemática,
+                encontre o baú escondido e torne-se
+                um verdadeiro explorador!
+            </p>
+
+            <div class="chest-glow">
+
+                <img
+                    src="imagens/bau.png"
+                    alt="Baú"
+                    id="chestImage">
+
+            </div>
+
+            <button id="startButton">
+                ▶ JOGAR
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- =======================
+         JOGO
+    ======================== -->
+
+    <section id="game" class="hidden">
+
+        <!-- HUD -->
+
+        <header id="hud">
+
+            <div class="hud-box">
+
+                ❤️
+                <span id="lifeCount">3</span>
+
+            </div>
+
+            <div class="hud-box">
+
+                🪙
+                <span id="coinCount">0</span>
+
+            </div>
+
+            <div class="hud-box">
+
+                ⏱️
+                <span id="timer">01:00</span>
+
+            </div>
+
+        </header>
+
+        <!-- Barra de progresso -->
+
+        <section id="mapSection">
+
+            <h2>🗺️ Caminho até o Tesouro</h2>
+
+            <div id="mapBar">
+
+                <div id="mapProgress"></div>
+
+                <div id="traveler">
+                    📍
+                </div>
+
+                <div id="treasure">
+                    🏆
+                </div>
+
+            </div>
+
+            <p id="progressText">0%</p>
+
+        </section>
+
+        <!-- Área principal -->
+
+        <main id="gameArea">
+
+            <div id="questionPaper">
+
+                <div class="paper-decoration">
+                    📜
+                </div>
+
+                <h2 id="questionText">
+
+                    Preparando desafio...
+
+                </h2>
+
+            </div>
+
+            <div id="answersContainer">
+
+                <button class="answerButton" id="answer1">
+                    Resposta 1
+                </button>
+
+                <button class="answerButton" id="answer2">
+                    Resposta 2
+                </button>
+
+                <button class="answerButton" id="answer3">
+                    Resposta 3
+                </button>
+
+                <button class="answerButton" id="answer4">
+                    Resposta 4
+                </button>
+
+            </div>
+
+            <div id="feedback"></div>
+
+            <div id="mascot">
+
+                🦜
+
+                <div id="mascotMessage">
+
+                    Vamos encontrar o tesouro!
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </section>
+        <!-- =======================
+         TELA DE VITÓRIA
+    ======================== -->
+
+    <section id="winScreen" class="hidden">
+
+        <div class="resultCard">
+
+            <div class="openChest">
+                🏆
+            </div>
+
+            <h1>🎉 Tesouro Encontrado!</h1>
+
+            <p>
+                Você concluiu todos os desafios matemáticos!
+            </p>
+
+            <div class="finalResult">
+
+                <p>
+                    🪙 Moedas:
+                    <span id="finalCoins">0</span>
+                </p>
+
+                <p>
+                    ✅ Acertos:
+                    <span id="finalCorrect">0</span>
+                </p>
+
+                <p>
+                    ⭐ Título:
+                    <span id="finalTitle">
+                        Aventureiro
+                    </span>
+                </p>
+
+            </div>
+
+            <button id="restartButton">
+                🔄 Jogar Novamente
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- =======================
+         TELA DE DERROTA
+    ======================== -->
+
+    <section id="loseScreen" class="hidden">
+
+        <div class="resultCard">
+
+            <h1>
+                💀 Fim da Aventura
+            </h1>
+
+            <p>
+
+                Você ficou sem vidas ou o tempo acabou.
+
+            </p>
+
+            <div class="finalResult">
+
+                <p>
+
+                    🪙 Moedas:
+                    <span id="loseCoins">0</span>
+
+                </p>
+
+                <p>
+
+                    ✅ Acertos:
+                    <span id="loseCorrect">0</span>
+
+                </p>
+
+            </div>
+
+            <button id="tryAgainButton">
+
+                🔄 Tentar Novamente
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- =======================
+         EFEITOS
+    ======================== -->
+
+    <div id="confettiContainer"></div>
+
+    <div id="floatingCoins"></div>
+
+    <div id="notification"></div>
+
+    <!-- =======================
+         SCRIPT
+    ======================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

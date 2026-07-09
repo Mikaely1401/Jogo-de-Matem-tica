@@ -1,0 +1,1125 @@
+/* =====================================================
+        TESOURO MATEMÁTICO
+        STYLE.CSS COMPLETO - PARTE 1
+===================================================== */
+
+/* =========================
+        RESET
+========================= */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:'Arial', sans-serif;
+
+    overflow:hidden;
+
+    min-height:100vh;
+
+    color:white;
+
+}
+
+/* Classe para esconder telas */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+/* =====================================================
+                    FUNDO ANIMADO
+===================================================== */
+
+#background{
+
+    position:fixed;
+
+    width:100%;
+
+    height:100%;
+
+    z-index:-1;
+
+    overflow:hidden;
+
+}
+
+/* Céu */
+
+.sky{
+
+    position:absolute;
+
+    width:100%;
+
+    height:65%;
+
+    background:
+    linear-gradient(
+        #62d8ff,
+        #b8f3ff
+    );
+
+}
+
+/* Sol */
+
+.sun{
+
+    position:absolute;
+
+    width:120px;
+
+    height:120px;
+
+    background:#ffe066;
+
+    border-radius:50%;
+
+    top:40px;
+
+    right:80px;
+
+    box-shadow:
+    0 0 40px #ffe066;
+
+}
+
+/* Mar */
+
+.sea{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:35%;
+
+    background:
+    linear-gradient(
+        #008bd2,
+        #005c9e
+    );
+
+}
+
+/* Ondas */
+
+.wave{
+
+    position:absolute;
+
+    width:220%;
+
+    height:100px;
+
+    left:-50%;
+
+    border-radius:50%;
+
+    background:
+    rgba(255,255,255,.25);
+
+    animation:wave 8s linear infinite;
+
+}
+
+.wave1{
+
+    bottom:120px;
+
+}
+
+.wave2{
+
+    bottom:80px;
+
+    animation-duration:12s;
+
+}
+
+.wave3{
+
+    bottom:40px;
+
+    animation-duration:15s;
+
+}
+
+@keyframes wave{
+
+
+    from{
+
+        transform:translateX(0);
+
+    }
+
+
+    to{
+
+        transform:translateX(-25%);
+
+    }
+
+}
+
+/* Nuvens */
+
+.cloud{
+
+    position:absolute;
+
+    width:150px;
+
+    height:50px;
+
+    background:white;
+
+    border-radius:50px;
+
+    opacity:.8;
+
+    animation:cloudMove linear infinite;
+
+}
+
+.cloud::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:60px;
+
+    height:60px;
+
+    background:white;
+
+    border-radius:50%;
+
+    top:-30px;
+
+    left:25px;
+
+}
+
+.cloud::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:70px;
+
+    height:70px;
+
+    background:white;
+
+    border-radius:50%;
+
+    top:-35px;
+
+    right:20px;
+
+}
+
+.cloud1{
+
+    top:80px;
+
+    animation-duration:35s;
+
+}
+
+.cloud2{
+
+    top:200px;
+
+    animation-duration:45s;
+
+}
+
+.cloud3{
+
+    top:320px;
+
+    animation-duration:55s;
+
+}
+
+@keyframes cloudMove{
+
+
+    from{
+
+        left:-200px;
+
+    }
+
+
+    to{
+
+        left:110%;
+
+    }
+
+
+}
+
+/* Moedas flutuando */
+
+.coin{
+
+    position:absolute;
+
+    font-size:35px;
+
+    animation:floatCoin linear infinite;
+
+}
+
+.coin::after{
+
+    content:"🪙";
+
+}
+
+.coin1{
+
+    left:10%;
+
+    animation-duration:10s;
+
+}
+
+.coin2{
+
+    left:30%;
+
+    animation-duration:13s;
+
+}
+
+.coin3{
+
+    left:50%;
+
+    animation-duration:9s;
+
+}
+
+.coin4{
+
+    left:70%;
+
+    animation-duration:15s;
+
+}
+
+.coin5{
+
+    left:90%;
+
+    animation-duration:12s;
+
+}
+
+@keyframes floatCoin{
+
+    from{
+
+        transform:
+        translateY(100vh)
+        rotate(0deg);
+
+    }
+
+    to{
+
+        transform:
+        translateY(-200px)
+        rotate(360deg);
+
+    }
+
+}
+
+/* =====================================================
+                    TELA INICIAL
+===================================================== */
+
+#home{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.home-card{
+
+    width:600px;
+
+    max-width:90%;
+
+    padding:35px;
+
+    text-align:center;
+
+    background:
+    rgba(255,255,255,.18);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 0 30px rgba(0,0,0,.3);
+
+}
+
+#gameTitle{
+
+    font-size:45px;
+
+    margin-bottom:20px;
+
+}
+
+#gameDescription{
+
+    font-size:20px;
+
+    line-height:1.5;
+
+}
+
+/* Baú */
+
+.chest-glow{
+
+    margin:30px;
+
+}
+
+#chestImage{
+
+    width:220px;
+
+    animation:
+    chestAnimation 2s infinite alternate;
+
+}
+
+@keyframes chestAnimation{
+
+    from{
+
+        transform:scale(1);
+
+        filter:
+        drop-shadow(0 0 5px gold);
+
+    }
+
+
+    to{
+
+        transform:scale(1.1);
+
+        filter:
+        drop-shadow(0 0 30px gold);
+
+    }
+
+
+}
+
+/* Botões */
+
+button{
+
+    font-family:inherit;
+
+    cursor:pointer;
+
+}
+
+#startButton{
+
+    padding:15px 50px;
+
+    font-size:22px;
+
+    border:none;
+
+    border-radius:20px;
+
+    background:#ffb703;
+
+    color:white;
+
+    transition:.3s;
+
+}
+
+#startButton:hover{
+
+
+    transform:scale(1.1);
+
+    background:#fb8500;
+
+}
+
+/* =====================================================
+                    HUD
+===================================================== */
+
+#hud{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    padding-top:20px;
+
+
+}
+
+.hud-box{
+
+
+    background:
+    rgba(255,255,255,.25);
+
+    padding:12px 25px;
+
+    border-radius:20px;
+
+    font-size:22px;
+}
+/* =====================================================
+                    MAPA DO TESOURO
+===================================================== */
+
+
+#mapSection{
+
+    width:85%;
+
+    margin:25px auto;
+
+    text-align:center;
+
+}
+
+
+#mapSection h2{
+
+    margin-bottom:15px;
+
+}
+
+
+
+#mapBar{
+
+    position:relative;
+
+    width:100%;
+
+    height:30px;
+
+    background:
+
+    rgba(255,255,255,.3);
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+
+
+#mapProgress{
+
+    height:100%;
+
+    width:0%;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        #ffd166,
+        #ff9f1c
+    );
+
+    transition:.5s;
+
+}
+
+
+
+#traveler{
+
+    position:absolute;
+
+    top:-12px;
+
+    left:0;
+
+    font-size:35px;
+
+    transition:.5s;
+
+}
+
+
+
+#treasure{
+
+    position:absolute;
+
+    right:5px;
+
+    top:-12px;
+
+    font-size:35px;
+
+}
+
+
+
+#progressText{
+
+    margin-top:10px;
+
+    font-size:20px;
+
+}
+
+
+
+
+
+
+/* =====================================================
+                    ÁREA DAS PERGUNTAS
+===================================================== */
+
+
+#gameArea{
+
+    width:90%;
+
+    max-width:900px;
+
+    margin:auto;
+
+    text-align:center;
+
+}
+
+
+
+#questionPaper{
+
+    background:
+
+    #fff3c4;
+
+    color:#5b3a00;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    margin:20px auto;
+
+    width:90%;
+
+    box-shadow:
+
+    0 10px 20px rgba(0,0,0,.25);
+
+}
+
+
+
+.paper-decoration{
+
+    font-size:40px;
+
+}
+
+
+
+#questionText{
+
+    margin-top:15px;
+
+}
+
+
+
+
+
+
+/* =====================================================
+                    RESPOSTAS
+===================================================== */
+
+
+#answersContainer{
+
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(2,1fr);
+
+    gap:20px;
+
+    margin-top:25px;
+
+
+}
+
+
+
+.answerButton{
+
+
+    padding:18px;
+
+    border-radius:18px;
+
+    border:none;
+
+    background:
+
+    #219ebc;
+
+    color:white;
+
+    font-size:18px;
+
+    transition:.3s;
+
+
+}
+
+
+
+.answerButton:hover{
+
+
+    transform:translateY(-5px);
+
+    background:#023047;
+
+
+}
+
+
+
+.answerButton.correct{
+
+
+    background:#2ecc71;
+
+}
+
+
+
+.answerButton.wrong{
+
+
+    background:#e63946;
+
+}
+
+
+
+
+
+
+/* =====================================================
+                    FEEDBACK
+===================================================== */
+
+
+#feedback{
+
+
+    min-height:40px;
+
+    margin:20px;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+
+}
+
+
+
+#feedback.correct{
+
+    color:#7cff7c;
+
+}
+
+
+
+#feedback.wrong{
+
+    color:#ff8a8a;
+
+}
+
+
+
+
+
+
+/* =====================================================
+                    MASCOTE
+===================================================== */
+
+
+#mascot{
+
+
+    margin-top:25px;
+
+    font-size:55px;
+
+}
+
+
+
+#mascotMessage{
+
+
+    display:inline-block;
+
+    margin-left:15px;
+
+    background:
+
+    rgba(255,255,255,.2);
+
+    padding:15px;
+
+    border-radius:20px;
+
+    font-size:18px;
+
+}
+
+
+
+
+
+
+/* =====================================================
+                    TELAS FINAIS
+===================================================== */
+
+
+#winScreen,
+#loseScreen{
+
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+}
+
+
+
+.resultCard{
+
+
+    width:500px;
+
+    max-width:90%;
+
+    padding:35px;
+
+    text-align:center;
+
+
+    background:
+
+    rgba(255,255,255,.2);
+
+
+    backdrop-filter:blur(10px);
+
+
+    border-radius:25px;
+
+
+    box-shadow:
+
+    0 0 30px rgba(0,0,0,.3);
+
+
+}
+
+
+
+.resultCard h1{
+
+
+    font-size:38px;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.finalResult{
+
+
+    margin:25px;
+
+    font-size:22px;
+
+
+}
+
+
+
+.finalResult span{
+
+
+    font-weight:bold;
+
+
+}
+
+
+
+#restartButton,
+#tryAgainButton{
+
+
+    padding:15px 35px;
+
+    font-size:20px;
+
+    border-radius:20px;
+
+    background:#ffb703;
+
+    color:white;
+
+}
+
+
+
+#restartButton:hover,
+#tryAgainButton:hover{
+
+
+    transform:scale(1.08);
+
+}
+
+
+
+
+
+
+/* =====================================================
+                    CONFETES
+===================================================== */
+
+
+#confettiContainer{
+
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+}
+
+
+
+.confetti{
+
+
+    position:absolute;
+
+    width:12px;
+
+    height:20px;
+
+    background:
+
+    #ffd166;
+
+    top:-20px;
+
+    animation:
+
+    fall 3s linear infinite;
+
+
+}
+
+
+
+@keyframes fall{
+
+
+    from{
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+    }
+
+
+    to{
+
+        transform:
+        translateY(100vh)
+        rotate(360deg);
+
+    }
+
+
+}
+
+
+
+
+
+
+/* =====================================================
+                    NOTIFICAÇÃO
+===================================================== */
+
+
+#notification{
+
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+    background:white;
+
+    color:#333;
+
+    padding:15px 25px;
+
+    border-radius:15px;
+
+}
+
+
+
+
+
+
+
+/* =====================================================
+                    RESPONSIVIDADE
+===================================================== */
+
+
+@media(max-width:700px){
+
+
+
+    #answersContainer{
+
+
+        grid-template-columns:
+
+        1fr;
+
+
+    }
+
+
+
+    #gameTitle{
+
+
+        font-size:32px;
+
+
+    }
+
+
+
+    #hud{
+
+
+        flex-direction:column;
+
+        align-items:center;
+
+
+    }
+
+
+
+    .answerButton{
+
+
+        font-size:16px;
+
+
+    }
+
+
+}
